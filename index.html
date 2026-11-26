@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Спасение кота — low-fi Japan</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div class="game-wrap">
+    <header class="hud">
+      <div class="hud-item">🐟 <span id="score">0</span> / 3</div>
+      <div class="hud-item">🏆 Рекорд: <span id="best">0</span></div>
+      <div class="hud-item" id="status">Нажми «Старт»</div>
+      
+        <!-- Быстрые кнопки для мобилок (видны только на тач-экранах) -->
+      <div class="mobile-hud-buttons">
+        <button id="btnMobilePlayPause" class="icon-btn" title="Играть/Пауза">▶</button>
+        <button id="btnMobileRestart" class="text-btn" title="Заново">Заново</button>
+      </div>
+    </header>
+
+    <div class="canvas-box">
+      <canvas id="game" width="960" height="540"></canvas>
+    </div>
+
+    <!-- Экранные кнопки управления вынесены за пределы холста -->
+    <div class="touch-controls" id="touchControls">
+      <div class="touch-left">
+        <button class="touch-btn" data-action="left" aria-label="Влево">◀</button>
+        <button class="touch-btn" data-action="right" aria-label="Вправо">▶</button>
+      </div>
+      <button class="touch-btn touch-jump" data-action="jump" aria-label="Прыжок">⤒</button>
+    </div>
+
+    <div class="desktop-buttons">
+      <button id="btnStart">Старт</button>
+      <button id="btnPause">Пауза</button>
+      <button id="btnResume">Продолжить</button>
+      <button id="btnRestart">Заново</button>
+    </div>
+
+    <p class="hint">
+      ← / → или A / D — движение · Space / W — прыжок · P — пауза · R — заново
+    </p>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
